@@ -408,42 +408,6 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
 #buy .how a{color:var(--silver)}
 @media (max-width:860px){#buy .plans{grid-template-columns:1fr}#buy .how{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){#buy .how{grid-template-columns:1fr}}
-/* launch offer */
-.plan .tag.offer{left:18px;right:auto;color:#fff;background:linear-gradient(180deg,rgba(47,123,255,.55),rgba(47,123,255,.3));border-color:rgba(110,168,255,.6);box-shadow:0 6px 20px -6px rgba(47,123,255,.6)}
-.plan .tag.offer~h3{margin-top:26px}
-.plan .price s{color:var(--slate-2);font-size:20px;font-weight:400;margin-right:4px}
-.codechip{font:600 13px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;color:var(--white);padding:5px 8px;border-radius:8px;cursor:pointer;
-  border:1px dashed rgba(255,255,255,.35);background:rgba(255,255,255,.05);transition:background-color .2s,border-color .2s}
-.codechip:hover,.codechip.copied{border-color:var(--blue-hi);background:var(--blue-soft)}
-.promo{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,0);backdrop-filter:blur(0);
-  transition:background-color .3s var(--ease),backdrop-filter .3s var(--ease)}
-.promo.on{background:rgba(0,0,0,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.promo-card{position:relative;overflow:hidden;width:min(420px,100%);padding:34px 30px 22px;border-radius:28px;text-align:center;
-  background:linear-gradient(180deg,#121317,#08090B);border:1px solid var(--blue-line);
-  box-shadow:0 40px 120px -30px rgba(47,123,255,.45),inset 0 1px 0 rgba(255,255,255,.1);
-  opacity:0;transform:translateY(18px) scale(.96);transition:opacity .35s var(--ease),transform .45s cubic-bezier(.2,.9,.25,1.2)}
-.promo.on .promo-card{opacity:1;transform:none}
-.promo-glow{position:absolute;inset:-45% -20% auto;height:280px;background:radial-gradient(closest-side,rgba(47,123,255,.5),transparent);pointer-events:none;animation:promoglow 5s ease-in-out infinite}
-@keyframes promoglow{50%{opacity:.55;transform:scale(1.1)}}
-.promo-card>*:not(.promo-glow):not(.promo-x){position:relative}
-.promo-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--silver);cursor:pointer;display:grid;place-items:center}
-.promo-x svg{width:16px;height:16px;fill:currentColor}
-.promo-mark{display:block;margin:0 auto 14px;width:52px;height:52px;filter:drop-shadow(0 8px 24px rgba(47,123,255,.5))}
-.promo-kicker{margin:0;color:var(--blue-hi);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
-.promo h3{margin:10px 0 4px;font-size:30px;letter-spacing:-.03em;color:var(--white);font-weight:600}
-.promo h3 b{background:linear-gradient(180deg,#FFFFFF,#9EC3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.promo-price{margin:0 0 18px;color:var(--silver)}.promo-price s{color:var(--slate-2)}.promo-price b{color:var(--white);font-size:20px}
-.promo-sub{margin:0 0 10px;color:var(--slate);font-size:14px;font-weight:300}
-.promo-code{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;margin:0 0 14px;border-radius:14px;cursor:pointer;
-  border:1px dashed rgba(110,168,255,.55);background:rgba(47,123,255,.08);color:var(--white);transition:background-color .2s,transform .15s}
-.promo-code span{font:700 20px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em}
-.promo-code em{font-style:normal;font-size:13px;color:var(--blue-hi)}
-.promo-code:hover{background:rgba(47,123,255,.16)}.promo-code:active{transform:scale(.98)}
-.promo-code.copied{border-style:solid;border-color:var(--blue-hi)}
-.promo-go{width:100%}
-.promo-later{margin-top:10px;background:none;border:0;color:var(--slate);font:inherit;font-size:14px;cursor:pointer;padding:6px}
-.promo-later:hover{color:var(--silver)}
-@media (prefers-reduced-motion:reduce){.promo-glow{animation:none}.promo-card{transition:none}}
 /* ---------- caption style playground */
 .tryout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:44px;align-items:center;max-width:860px;margin:46px auto 0;text-align:left;position:relative;z-index:1}
 .trylead{margin:0 0 14px;color:var(--white);font-weight:500}
@@ -714,8 +678,8 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
   <h2 class="reveal">Try it free. <em>Keep it for good.</em></h2>
   <p class="sub reveal">Start with 2 free videos and every feature. When you're sure, pick a plan.</p>
   <div class="plans reveal">
-    <article class="plan"><span class="tag offer">Launch: 20% off</span><h3>Yearly</h3><p class="price"><s>$24.99</s><b>$19.99</b><span>a year</span></p>
-      <p class="pnote">With code <button class="codechip" type="button" data-copy="LOXENLAUNCH">LOXENLAUNCH</button> on the yearly plan. Everything in LOXEN CUT for 12 months.</p><ul><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Unlimited videos and live recordings</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>The AI editor: hooks, titles, hashtags</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>YouTube Shorts and Instagram Reels modes</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Facecam split, two speakers, 10 caption styles</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Posting to YouTube, Instagram and TikTok</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Every update while your plan lasts</li></ul>
+    <article class="plan"><h3>Yearly</h3><p class="price"><b>$24.99</b><span>a year</span></p>
+      <p class="pnote">Everything in LOXEN CUT for 12 months.</p><ul><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Unlimited videos and live recordings</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>The AI editor: hooks, titles, hashtags</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>YouTube Shorts and Instagram Reels modes</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Facecam split, two speakers, 10 caption styles</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Posting to YouTube, Instagram and TikTok</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Every update while your plan lasts</li></ul>
       <a class="btn" href="https://discord.gg/zdYPRv99kn" target="_blank" rel="noopener">Buy yearly on Discord</a></article>
     <article class="plan best"><span class="tag">Best value</span><h3>Lifetime</h3><p class="price"><b>$59.99</b><span>once</span></p>
       <p class="pnote">Pay once, keep it, with every update.</p><ul><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Unlimited videos and live recordings</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>The AI editor: hooks, titles, hashtags</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>YouTube Shorts and Instagram Reels modes</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Facecam split, two speakers, 10 caption styles</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Posting to YouTube, Instagram and TikTok</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Every update, for good</li></ul>
@@ -733,7 +697,7 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
 <section id="faq"><div class="wrap faqgrid">
   <div class="reveal"><p class="eyebrow">FAQ</p><h2>Questions, <em>answered.</em></h2><p class="sub">What people ask before their first stream goes through LOXEN CUT.</p></div>
   <div class="reveal" style="--d:.1s">
-    <details open><summary>How much does it cost?</summary><p>Try it free with 2 videos, every feature included. Then it's $24.99 a year ($19.99 with the launch code LOXENLAUNCH), or $59.99 once for life. No per-clip fees: it runs on your own computer, and if you use an AI service you pay that service directly for what you use. <a href="#buy">See plans</a>.</p></details>
+    <details open><summary>How much does it cost?</summary><p>Try it free with 2 videos, every feature included. Then it's $24.99 a year, or $59.99 once for life. No per-clip fees: it runs on your own computer, and if you use an AI service you pay that service directly for what you use. <a href="#buy">See plans</a>.</p></details>
     <details><summary>How do I buy it?</summary><p>Join the <a href="https://discord.gg/zdYPRv99kn" rel="noopener" target="_blank">LOXEN Discord</a> and open a ticket. Once you've paid, you get an activation code. Enter it in LOXEN CUT (on the sign-in screen, or Settings, Plan) and it's activated. All sales are final: no refunds, so try the free videos first.</p></details>
     <details><summary>Can I use it on more than one computer?</summary><p>One account works on one computer at a time. Signing in on another computer signs the first one out, so you can move it to a new computer whenever you like.</p></details>
     <details><summary>Which AI does it use?</summary><p>Your own. Add a key for Gemini, OpenAI, Grok, Claude or OpenRouter, or point it at a model on your own computer with Ollama. With Gemini it watches each shortlisted moment with sound; other services see a few still frames.</p></details>
@@ -968,48 +932,6 @@ $$("#steps .code").forEach(c => {
   c.appendChild(b);
 });
 </script>
-<div class="promo" id="promo" role="dialog" aria-modal="true" aria-labelledby="promoh" hidden>
-  <div class="promo-card">
-    <button class="promo-x" type="button" data-promo-close aria-label="Close">
-      <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
-    <div class="promo-glow" aria-hidden="true"></div>
-    <img class="promo-mark" src="brand/lx3-icon.svg" alt="" width="52" height="52">
-    <p class="promo-kicker">Launch offer</p>
-    <h3 id="promoh"><b>20% off</b> the yearly plan</h3>
-    <p class="promo-price"><s>$24.99</s> <b>$19.99</b> a year</p>
-    <p class="promo-sub">Use this code when you buy on our Discord:</p>
-    <button class="promo-code" type="button" data-copy="LOXENLAUNCH"><span>LOXENLAUNCH</span><em>Copy</em></button>
-    <a class="btn primary promo-go" href="https://discord.gg/zdYPRv99kn" target="_blank" rel="noopener">Claim it on Discord</a>
-    <button class="promo-later" type="button" data-promo-close>Maybe later</button>
-  </div>
-</div>
-<script>
-/* the launch offer: once per visitor (again after a week), a few seconds in or once they scroll; copy the code in one tap */
-(() => {
-  const box = document.getElementById("promo"), KEY = "loxen_promo_seen";
-  let seen = 0;
-  try { seen = Number(localStorage.getItem(KEY) || 0); } catch (e) {}
-  const open = () => {
-    if (!box.hidden || Date.now() - seen < 7 * 864e5) return;
-    box.hidden = false; requestAnimationFrame(() => box.classList.add("on"));
-    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
-    seen = Date.now();
-    box.querySelector(".promo-go").focus({preventScroll: true});
-  };
-  const close = () => { box.classList.remove("on"); setTimeout(() => { box.hidden = true; }, 300); };
-  setTimeout(open, 4500);
-  addEventListener("scroll", function once() { if (scrollY > innerHeight * 0.9) { removeEventListener("scroll", once); open(); } }, {passive: true});
-  box.addEventListener("click", e => { if (e.target === box || e.target.closest("[data-promo-close]")) close(); });
-  addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
-  document.addEventListener("click", async e => {
-    const b = e.target.closest("[data-copy]"); if (!b) return;
-    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (err) {}
-    b.classList.add("copied");
-    const em = b.querySelector("em"); if (em) em.textContent = "Copied";
-    setTimeout(() => { b.classList.remove("copied"); if (em) em.textContent = "Copy"; }, 1800);
-  });
-})();
-</script>
 <div class="trybar" id="trybar" hidden>
   <img src="brand/lx3-icon.svg" alt="" width="30" height="30">
   <p><b>Try LOXEN CUT free</b><span>2 videos, every feature. No card.</span></p>
@@ -1020,7 +942,7 @@ $$("#steps .code").forEach(c => {
   <div class="help-card" id="helpcard" role="dialog" aria-label="Quick help" hidden>
     <p class="help-h">Hi! How can we help?</p>
     <a href="https://discord.gg/zdYPRv99kn" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48H40A16,16,0,0,0,24,64V224a15.85,15.85,0,0,0,9.24,14.5A16.13,16.13,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78l.09-.07L83,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48Zm0,144H80a8,8,0,0,0-5.23,1.95L40,224V64H216Z"/></svg><span><b>Ask on Discord</b>Questions, buying, help with setup</span></a>
-    <a href="#buy" data-help-close><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63ZM147.31,232,48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></svg><span><b>Prices and the launch code</b>$19.99 a year with LOXENLAUNCH</span></a>
+    <a href="#buy" data-help-close><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63ZM147.31,232,48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></svg><span><b>Prices</b>$24.99 a year or $59.99 for life</span></a>
     <a href="#install" data-help-close><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg><span><b>Download and install</b>Mac (Apple chips) or Windows 10 and 11</span></a>
     <a href="#faq" data-help-close><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span><b>Common questions</b>Cost, AI keys, privacy, computers</span></a>
   </div>
