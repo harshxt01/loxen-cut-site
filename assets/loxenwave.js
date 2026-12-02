@@ -26,6 +26,7 @@ uniform float H;     // horizon height, 0..1 from the bottom
 uniform float S;     // strength
 uniform float V;     // violet: 0 = the website's blue aurora, 1 = the app's violet one
 uniform float G;     // gold: the app's golden-hour horizon (champagne glow, warm aurora, a silver rim)
+uniform float P;     // pewter (1.3.0, the app's Graphite look): a steel-grey glow, a silver-white aurora, a graphite sky
 
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){
@@ -62,6 +63,9 @@ void main(){
   blue = mix(blue, vec3(1.00, 0.66, 0.30), G * 0.85);
   cyan = mix(cyan, vec3(1.00, 0.86, 0.58), G);
   deep = mix(deep, vec3(0.13, 0.06, 0.02), G);
+  blue = mix(blue, vec3(0.50, 0.55, 0.64), P);
+  cyan = mix(cyan, vec3(0.86, 0.89, 0.95), P);
+  deep = mix(deep, vec3(0.035, 0.04, 0.05), P);
   vec3 silver = vec3(0.86, 0.90, 0.97);
 
   vec3 col = vec3(0.0);
@@ -104,7 +108,7 @@ void main(){
 }`;
 
   function mount(el, opts) {
-    opts = Object.assign({ horizon: 0.36, strength: 1, violet: 0, gold: 0 }, opts || {});
+    opts = Object.assign({ horizon: 0.36, strength: 1, violet: 0, gold: 0, silver: 0 }, opts || {});
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
     canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.8s cubic-bezier(.2,.7,.2,1);pointer-events:none";
@@ -131,7 +135,7 @@ void main(){
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    ["R", "T", "M", "H", "S", "V", "G"].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+    ["R", "T", "M", "H", "S", "V", "G", "P"].forEach(k => U[k] = gl.getUniformLocation(prog, k));
     gl.clearColor(0, 0, 0, 0);
 
     if (getComputedStyle(el).position === "static") el.style.position = "relative";
@@ -158,6 +162,7 @@ void main(){
       gl.uniform1f(U.S, opts.strength);
       gl.uniform1f(U.V, opts.violet);
       gl.uniform1f(U.G, opts.gold);
+      gl.uniform1f(U.P, opts.silver);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       canvas.style.opacity = "1";
     }
