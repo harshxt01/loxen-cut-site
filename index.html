@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOXEN CUT: AI Clipping Studio for Twitch, Kick &amp; YouTube, on Your Own Computer</title>
-<meta name="description" content="LOXEN CUT runs on your own computer and turns Twitch, Kick and YouTube streams into captioned vertical clips. It finds the facecam, picks the moments and cuts them for Shorts, Reels and TikTok. Your AI key, no subscription.">
+<meta name="description" content="LOXEN CUT runs on your own computer and turns Twitch, Kick and YouTube streams into captioned vertical clips. It finds the facecam, picks the moments, makes Top 5 countdowns and cuts them for Shorts, Reels and TikTok. Your AI key, no per-clip fees.">
 <link rel="canonical" href="https://harshxt01.github.io/loxen-cut-site/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#000000">
@@ -17,11 +17,12 @@
 <meta name="twitter:title" content="LOXEN CUT: turn any stream into clips, while it is still live">
 <meta name="twitter:description" content="An AI clipping studio that runs on your own computer. Captioned vertical clips from Twitch, Kick and YouTube.">
 <link rel="icon" type="image/svg+xml" href="brand/lx3-icon.svg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LOXEN CUT", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS, Windows", "url": "https://harshxt01.github.io/loxen-cut-site/", "image": "https://harshxt01.github.io/loxen-cut-site/brand/lx3-logo.svg", "description": "AI clipping studio that runs on your own computer and turns Twitch, Kick and YouTube live streams and videos into captioned vertical clips for YouTube Shorts, Instagram Reels and TikTok.", "featureList": ["Runs on your own computer", "Finds the streamer's facecam and splits it above the gameplay", "AI reads the whole video and watches the best moments before choosing", "Ten word-by-word caption styles", "Clips live streams while they are live", "Twitch, Kick and YouTube", "Posts to YouTube Shorts, Instagram Reels and TikTok", "Works with your own AI key"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LOXEN CUT", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS, Windows", "url": "https://harshxt01.github.io/loxen-cut-site/", "image": "https://harshxt01.github.io/loxen-cut-site/brand/lx3-logo.svg", "description": "AI clipping studio that runs on your own computer and turns Twitch, Kick and YouTube live streams and videos into captioned vertical clips for YouTube Shorts, Instagram Reels and TikTok.", "featureList": ["Runs on your own computer", "Finds the streamer's facecam and splits it above the gameplay", "AI reads the whole video and watches the best moments before choosing", "19 caption styles", "Top 5 countdown Shorts of a stream's best moments", "A clip editor with a music lane", "Clips live streams while they are live", "Twitch, Kick and YouTube", "Posts to YouTube Shorts, Instagram Reels and TikTok", "Works with your own AI key"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "LOXEN", "url": "https://harshxt01.github.io/loxen-cut-site/", "logo": "https://harshxt01.github.io/loxen-cut-site/brand/lx3-logo.svg"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bangers&family=Bebas+Neue&family=Montserrat:wght@800;900&family=Poppins:wght@800&display=swap" rel="stylesheet">
 <script>
 document.documentElement.classList.add("js");
 </script>
@@ -434,28 +435,62 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
 .tp-bar b{display:block;height:100%;width:0;background:#fff;animation:tpbar 6s linear infinite}
 @keyframes tpbar{to{width:100%}}
 @keyframes tppop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
-/* each style */
-.tp-cap[data-sty=bounce] i{font-weight:900;font-size:26px;color:#fff;-webkit-text-stroke:1.2px #000;text-shadow:0 3px 0 #000}
-.tp-cap[data-sty=bounce] i.on{color:#FFE000;animation:tppop .35s ease-out}
-.tp-cap[data-sty=hype] i{font-weight:900;font-size:30px;text-transform:uppercase;color:#fff;letter-spacing:-.02em;text-shadow:0 4px 0 #000,0 0 14px rgba(0,0,0,.6)}
-.tp-cap[data-sty=hype] i.on{color:#3CFF6B;animation:tppop .3s ease-out}
-.tp-cap[data-sty=clean] i{font-weight:600;font-size:15px;color:#fff;text-transform:lowercase;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-.tp-cap[data-sty=clean] i.past,.tp-cap[data-sty=clean] i.on{opacity:1}.tp-cap[data-sty=clean] i:not(.on):not(.past){opacity:.55}
-.tp-cap[data-sty=box] i{font-weight:800;font-size:22px;color:#111;background:#fff;padding:2px 8px;border-radius:6px;animation:tppop .3s ease-out}
-.tp-cap[data-sty=spotlight] i{font-weight:800;font-size:15px;color:rgba(255,255,255,.75);padding:1px 3px;border-radius:4px;text-shadow:0 1px 4px #000;transition:background-color .2s,color .2s}
-.tp-cap[data-sty=spotlight] i.on{background:#2F7BFF;color:#fff;text-shadow:none}
-.tp-cap[data-sty=karaoke] i{font-weight:900;font-size:15px;color:#fff;-webkit-text-stroke:.6px #000}
-.tp-cap[data-sty=karaoke] i.past,.tp-cap[data-sty=karaoke] i.on{color:#FF4FD8}
-.tp-cap[data-sty=cinema]{top:auto;bottom:12%}
-.tp-cap[data-sty=cinema] i{font:italic 500 15px/1.3 Georgia,"Times New Roman",serif;color:#F3E9D8;text-transform:lowercase;letter-spacing:.02em;text-shadow:0 1px 6px #000}
-.tp-cap[data-sty=cinema] i:not(.on):not(.past){opacity:.35}
-.tp-cap[data-sty=comic] i{font-weight:900;font-size:27px;color:#FFE94D;-webkit-text-stroke:1.4px #000;text-shadow:3px 3px 0 #000;transform:rotate(-4deg);font-family:"Comic Sans MS","Chalkboard SE",var(--display)}
-.tp-cap[data-sty=comic] i.on{animation:tppop .3s ease-out}
-.tp-cap[data-sty=neon] i{font-weight:800;font-size:25px;color:#fff;text-shadow:0 0 6px #22E3FF,0 0 16px #22E3FF,0 0 30px #00A3FF}
-.tp-cap[data-sty=neon] i.on{text-shadow:0 0 6px #FF4FD8,0 0 16px #FF4FD8,0 0 30px #C21AFF;animation:tppop .3s ease-out}
-.tp-cap[data-sty=subtitle]{top:auto;bottom:8%;left:4%;right:4%;background:rgba(0,0,0,.72);padding:6px 8px;border-radius:6px}
-.tp-cap[data-sty=subtitle] i{font-weight:500;font-size:13px;color:#fff;text-transform:lowercase}
-.tp-cap[data-sty=subtitle] i:first-child{text-transform:capitalize}
+/* each style: studio/render.py STYLES and web/livepreview.js, at phone size (1080 px wide -> 230 px) */
+.tp-cap{--kc:#FFE100;top:60%;left:4%;right:4%}
+.tp-cap i{margin:0 .1em;paint-order:stroke fill;-webkit-text-stroke:0 #000;line-height:1.12}
+.tp-cap .fut{opacity:0}
+.tp-cap.up i{text-transform:uppercase}
+.tp-cap[data-sty=bounce] i{font:800 27px/1.1 Poppins,var(--display);color:#fff;-webkit-text-stroke:5px #000}
+.tp-cap[data-sty=bounce] i.on{color:#FFF000;animation:tppop .32s ease-out}
+.tp-cap[data-sty=hype] i{font:400 33px/1.05 Anton,Impact,var(--display);color:#fff;-webkit-text-stroke:5px #000}
+.tp-cap[data-sty=hype] i.on{color:#FF3C3C;animation:tppop .3s ease-out}
+.tp-cap[data-sty=clean] i{font:800 21px/1.15 Poppins,var(--display);color:#fff;-webkit-text-stroke:4px #000}
+.tp-cap[data-sty=clean] i.on{color:#FFD76B}
+.tp-cap[data-sty=boxed] i{font:900 24px/1.2 Montserrat,var(--display);color:#fff;-webkit-text-stroke:4px #000;padding:0 .14em;border-radius:6px}
+.tp-cap[data-sty=boxed] i.on{color:#000;background:#FFE600;-webkit-text-stroke:0;animation:tppop .28s ease-out}
+.tp-cap[data-sty=spotlight] i{font:900 38px/1 Montserrat,var(--display);color:#fff;-webkit-text-stroke:6px #000;text-shadow:0 5px 0 rgba(0,0,0,.6);animation:tppop .3s ease-out}
+.tp-cap[data-sty=karaoke] i{font:800 23px/1.15 Poppins,var(--display);color:#fff;-webkit-text-stroke:4px #000;transition:color .2s}
+.tp-cap[data-sty=karaoke] i.on,.tp-cap[data-sty=karaoke] i.past{color:#3DFF6E}
+.tp-cap[data-sty=cinema]{top:auto;bottom:13%}
+.tp-cap[data-sty=cinema] i{font:400 31px/1.1 "Bebas Neue",var(--display);letter-spacing:.07em;color:#8A8A8A;text-shadow:0 2px 8px #000;transition:color .2s}
+.tp-cap[data-sty=cinema] i.on,.tp-cap[data-sty=cinema] i.past{color:#fff}
+.tp-cap[data-sty=comic] i{font:400 32px/1.1 Bangers,"Comic Sans MS",var(--display);letter-spacing:.04em;color:#FFD60A;-webkit-text-stroke:6px #000;text-shadow:2px 4px 0 #000;transform:rotate(-3deg)}
+.tp-cap[data-sty=comic] i.on{color:#fff;animation:tppop .3s ease-out}
+.tp-cap[data-sty=neon] i{font:800 25px/1.15 Poppins,var(--display);color:#fff;-webkit-text-stroke:2px #00E5FF;text-shadow:0 0 8px #00E5FF,0 0 20px #00A3FF}
+.tp-cap[data-sty=neon] i.on{-webkit-text-stroke-color:#FF4FD8;text-shadow:0 0 8px #FF4FD8,0 0 20px #C21AFF;animation:tppop .3s ease-out}
+.tp-cap[data-sty=subtitle]{top:auto;bottom:8%;left:6%;right:6%}
+.tp-cap[data-sty=subtitle] span{display:inline;background:rgba(0,0,0,.69);padding:4px 8px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.7}
+.tp-cap[data-sty=subtitle] i{font:800 16px/1.3 Poppins,var(--display);color:#fff}
+.tp-cap[data-sty=heavy] i{font:900 33px/1.02 Montserrat,var(--display);color:#fff;-webkit-text-stroke:8px #000;text-shadow:0 5px 0 #000}
+.tp-cap[data-sty=heavy] i.on{color:#FFE000;animation:tppop .3s ease-out}
+.tp-cap[data-sty=marker] i{font:800 24px/1.25 Poppins,var(--display);color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.65);padding:0 .12em;
+  background:linear-gradient(#FFD23F,#FFD23F) left 55%/0 78% no-repeat;transition:color .15s}
+.tp-cap[data-sty=marker] i.on{color:#101010;text-shadow:none;animation:mark .28s ease-out forwards}
+@keyframes mark{to{background-size:100% 78%}}
+.tp-cap[data-sty=glass] span{display:inline-block;padding:7px 12px;border-radius:14px;background:rgba(24,26,28,.69);border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tp-cap[data-sty=glass] i{font:800 21px/1.2 Poppins,var(--display);color:#fff}
+.tp-cap[data-sty=glass] i.on{color:#FFE7B4}
+.tp-cap[data-sty=stack]{top:57%}
+.tp-cap[data-sty=stack] i{display:block;font:400 25px/1 Anton,Impact,var(--display);color:#fff;-webkit-text-stroke:5px #000;text-shadow:0 3px 0 #000}
+.tp-cap[data-sty=stack] i.big{font-size:42px}
+.tp-cap[data-sty=stack] i.on{color:#3DFF6E}
+.tp-cap[data-sty=typewriter] i{font:400 20px/1.25 "Archivo Black",var(--display);color:#fff;-webkit-text-stroke:4px #000;vertical-align:bottom}
+.tp-cap[data-sty=typewriter] i.on{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;animation:typew .36s steps(9,end) forwards}
+@keyframes typew{to{max-width:9em}}
+.tp-cap[data-sty=glow] i{font:800 20px/1.25 Montserrat,var(--display);color:#fff;text-shadow:0 0 3px rgba(0,0,0,.7),0 2px 10px rgba(0,0,0,.6)}
+.tp-cap[data-sty=glow] i.key{color:var(--kc);text-shadow:0 0 8px var(--kc),0 0 22px var(--kc)}
+.tp-cap[data-sty=glow] i.l2{animation:blurin .45s ease-out both}
+@keyframes blurin{from{filter:blur(6px);opacity:0}}
+.tp-cap[data-sty=podcast] i{font:800 21px/1.2 Montserrat,var(--display);color:#fff;text-shadow:0 0 3px rgba(0,0,0,.8),0 2px 10px rgba(0,0,0,.7)}
+.tp-cap[data-sty=podcast] i.key{color:var(--kc);text-shadow:0 0 3px rgba(0,0,0,.6),0 0 12px var(--kc),0 0 24px var(--kc)}
+.tp-cap[data-sty=punch] i{font:italic 400 29px/1.1 Anton,Impact,var(--display);color:#fff;transform:skewX(-8deg);text-shadow:0 0 3px rgba(0,0,0,.8),0 0 12px rgba(255,255,255,.65)}
+.tp-cap[data-sty=punch] i.on{animation:tppop .26s ease-out}
+.tp-cap[data-sty=punch] i.key{color:#FF3C3C;text-shadow:0 0 3px rgba(0,0,0,.7),0 0 14px #FF3C3C}
+.tp-cap[data-sty=gold] i{font:400 25px/1 "Bebas Neue",var(--display);letter-spacing:.03em;color:#FFC83C;text-shadow:0 0 3px rgba(0,0,0,.8),0 0 12px rgba(255,200,60,.85),0 0 26px rgba(255,170,40,.5)}
+.tp-cap[data-sty=gold] i.l1{font-size:41px}
+.tp-cap[data-sty=gold] i.on{animation:tppop .26s ease-out}
+.sty.new::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-radius:50%;background:var(--blue-hi);box-shadow:0 0 8px var(--blue-hi);vertical-align:middle}
 @media (max-width:760px){.tryout{grid-template-columns:1fr;gap:28px;text-align:center}.tryout .styles{justify-content:center}.tryphone{width:210px;margin:0 auto}}
 
 /* ---------- the "Try it free" bar */
@@ -496,12 +531,191 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
 .help-card a span{font-size:13px;color:var(--slate);line-height:1.35}
 .help-card a b{display:block;color:var(--white);font-size:14px;font-weight:500}
 @media (prefers-reduced-motion:reduce){.trybar,.help-btn,.help-btn svg{transition:none}.help-card,.helpme.hello .help-btn::after,.tp-bar b,.tp-cap i{animation:none!important}}
+
+/* ================= 1.5 (December 2026): new sections ================= */
+/* the "new" pill above the headline */
+.newpill{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 12px 0 5px;border-radius:999px;text-decoration:none;color:var(--silver);font-size:13px;
+  transition:border-color .3s var(--ease),transform .3s var(--ease)}
+.newpill:hover{border-color:var(--blue-line);transform:translateY(-1px)}
+.newpill>*{position:relative;z-index:1}
+.newpill .nb{height:26px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(180deg,#4D8DFF,#1D57D6);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 18px -4px rgba(47,123,255,.9)}
+.newpill svg{width:14px;height:14px;color:var(--slate);transition:transform .3s var(--ease)}
+.newpill:hover svg{transform:translateX(3px)}
+.hero .eyebrow{margin-top:22px}
+.newpill .sm{display:none}
+@media (max-width:520px){.newpill .lg{display:none}.newpill .sm{display:inline}}
+
+/* chips (Top 5 pickers) */
+.chip{position:relative;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.02);color:var(--slate);font:inherit;font-size:13px;cursor:pointer;
+  transition:color .2s,border-color .2s,background-color .2s,transform .15s,box-shadow .2s}
+.chip:hover{color:var(--white);border-color:rgba(255,255,255,.28)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{color:#fff;border-color:var(--blue-line);background:var(--blue-soft);box-shadow:0 0 22px -8px rgba(47,123,255,.8)}
+
+/* Top 5 */
+.top5{overflow:hidden;border-top:1px solid var(--line)}
+.top5::before{content:"";position:absolute;right:-8%;top:12%;width:62%;height:80%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,200,60,.10),rgba(47,123,255,.08) 55%,transparent)}
+.t5grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.t5copy h2{max-width:580px}.t5copy .sub{max-width:540px}
+.t5pick{margin-top:34px;padding:22px;border-radius:var(--r-xl)}
+.t5row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative;z-index:1}
+.t5row+.t5row{margin-top:12px}
+.t5row>small{width:58px;font:600 11px/1 var(--display);color:var(--slate-2);letter-spacing:.12em;text-transform:uppercase}
+.t5title{position:relative;z-index:1;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.t5title small{font:600 11px/1 var(--display);color:var(--slate-2);letter-spacing:.12em;text-transform:uppercase}
+.t5title b{font:800 17px/1.3 Montserrat,var(--display);letter-spacing:.01em;color:#fff;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.t5title .k{color:#FFE000}.t5title .s{color:#4DC8FF}
+.t5steps{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:t}
+.t5steps li{counter-increment:t;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:rgba(10,10,11,.6)}
+.t5steps li::before{content:"0" counter(t);display:block;font:600 11px/1 var(--display);letter-spacing:.2em;color:var(--slate-2);margin-bottom:10px}
+.t5steps b{display:block;color:var(--white);font-weight:500;font-size:15px;margin-bottom:4px}
+.t5steps span{font-size:13px;color:var(--slate);font-weight:300;line-height:1.5}
+.t5stage{position:relative;display:flex;justify-content:center;padding:30px 0}
+.t5phone{position:relative;width:min(330px,100%);aspect-ratio:9/16;border-radius:42px;overflow:hidden;background:#000;border:1px solid var(--line-3);
+  box-shadow:0 0 0 8px #121316,0 0 0 9px var(--line-2),0 80px 140px -40px rgba(0,0,0,1),0 0 140px -30px rgba(255,200,60,.4)}
+.t5phone::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.12) 0%,transparent 26%)}
+.t5phone video{width:100%;height:100%;object-fit:cover;display:block}
+.sound{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;height:38px;padding:0 16px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;
+  font:inherit;font-size:13px;font-weight:500;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,12,.55);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:background-color .2s}
+.sound:hover{background:rgba(30,30,34,.7)}
+.sound svg{width:16px;height:16px}
+.medal{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:18px;font-size:12px;color:var(--slate);text-align:left;
+  animation:bob 6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.medal>*{position:relative;z-index:1}
+.medal i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--display);font-style:normal;color:#1a1306;flex:none}
+.medal.g i{background:radial-gradient(circle at 35% 30%,#FFF4C4,#E8B530 72%);box-shadow:0 0 20px -4px rgba(232,181,48,.8)}
+.medal.s i{background:radial-gradient(circle at 35% 30%,#FFFFFF,#AEB4BF 72%)}
+.medal.b i{background:radial-gradient(circle at 35% 30%,#FFD9B8,#B9763F 72%);color:#24140a}
+.medal b{display:block;color:#fff;font-weight:500;font-size:14px}
+.medal.m1{right:-3%;top:33%}.medal.m2{right:-6%;top:63%;--dl:-2s}.medal.m3{left:-2%;bottom:7%;--dl:-4s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* Editor and Spotlight Cut */
+.ed{border-radius:var(--r-lg);border:1px solid var(--line);background:rgba(8,9,10,.7);padding:14px;font-size:11px;color:var(--slate-2)}
+.ed-top{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:start}
+.ed-prev{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:1px solid var(--line-2);
+  background:radial-gradient(70% 45% at 50% 30%,#3A3F4A,#121419 70%),#000}
+.ed-prev::before{content:"";position:absolute;left:50%;top:26%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#C99A7C,#8A5E46 70%);box-shadow:0 22px 0 -3px #2A3140}
+.ed-prev .h{position:absolute;left:12%;right:12%;top:50%;height:12px;border-radius:3px;background:#fff;cursor:grab;outline:1px dashed var(--blue-hi);outline-offset:2px;animation:drag 8s var(--ease) infinite}
+@keyframes drag{0%,30%{transform:none}45%,80%{transform:translateY(-34px)}95%{transform:none}}
+.ed-prev .c{position:absolute;left:18%;right:18%;top:72%;height:7px;border-radius:2px;background:#FFF000;box-shadow:0 10px 0 -1px rgba(255,255,255,.75)}
+.ed-tools{display:flex;flex-wrap:wrap;gap:6px}
+.ed-tools span{height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line-2);display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--silver);background:rgba(255,255,255,.03)}
+.ed-tools span.on{border-color:var(--blue-line);background:var(--blue-soft);color:#fff}
+.ed-tl{position:relative;margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.lane{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center}
+.lane>small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate-2)}
+.trk{position:relative;height:24px;border-radius:6px;background:rgba(255,255,255,.03);overflow:hidden}
+.trk i{position:absolute;top:2px;bottom:2px;left:var(--l);width:var(--w);border-radius:4px;background:linear-gradient(180deg,#3A4A6E,#243352);border:1px solid rgba(110,168,255,.35)}
+.trk i.cut{background:repeating-linear-gradient(135deg,rgba(229,72,77,.35) 0 4px,transparent 4px 8px);border-color:rgba(229,72,77,.5)}
+.trk.w i{background:linear-gradient(180deg,#2A2C33,#1C1D22);border-color:rgba(255,255,255,.12)}
+.trk.w i.um{background:rgba(255,215,107,.25);border-color:rgba(255,215,107,.55)}
+.trk svg{position:absolute;inset:0;width:100%;height:100%}
+.ed-ph{position:absolute;top:-4px;bottom:-4px;left:60px;width:2px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8);animation:ph 8s linear infinite}
+.ed-ph::before{content:"";position:absolute;top:-3px;left:-4px;width:10px;height:10px;border-radius:2px;background:#fff;transform:rotate(45deg)}
+@keyframes ph{from{left:60px}to{left:100%}}
+.spw{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+.sp-phone{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid var(--line-3);box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 50px -16px rgba(255,170,90,.45);
+  background:radial-gradient(60% 40% at 30% 35%,#7A4A2C,transparent 70%),radial-gradient(60% 40% at 75% 30%,#3D2A52,transparent 70%),linear-gradient(180deg,#2A1A14,#0C0806)}
+.sp-phone .pp{position:absolute;bottom:22%;width:40%;height:44%;border-radius:50% 50% 12% 12%/38% 38% 12% 12%;background:linear-gradient(180deg,#1A1210,#050302)}
+.sp-phone .pp::before{content:"";position:absolute;left:50%;top:-30%;width:58%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 45% 40%,#B98364,#6E4632 72%)}
+.sp-phone .pp.a{left:6%}.sp-phone .pp.b{right:6%;filter:brightness(.8)}
+.sp-phone .bloom{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 30%,rgba(255,220,180,.22),transparent 70%);mix-blend-mode:screen}
+.sp-cap{position:absolute;left:6%;right:6%;top:58%;text-align:center;font:800 13px/1.25 Montserrat,var(--display);text-transform:uppercase;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.8),0 2px 8px rgba(0,0,0,.7)}
+.sp-cap i{font-style:normal}
+.sp-cap .k{color:var(--kc);text-shadow:0 0 6px var(--kc),0 0 16px var(--kc)}
+.sp-cap .l2{display:block;animation:blurin .45s ease-out both}
+.sp-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.sp-flash.go{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.sp-end{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .5s;
+  font:800 13px/1.2 Montserrat,var(--display);letter-spacing:.08em;color:#fff;text-align:center}
+.sp-end.on{opacity:1}
+.sp-end small{display:block;font-weight:600;font-size:10px;color:var(--silver);margin-top:6px;letter-spacing:.1em}
+.splist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.splist li{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--slate);line-height:1.45}
+.splist li b{display:block;color:var(--white);font-weight:500;font-size:14px}
+.splist li i{flex:none;width:10px;height:10px;margin-top:5px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+
+/* Everything inside: the full feature grid */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:60px;text-align:left}
+.bt{position:relative;padding:22px;border-radius:22px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .3s var(--ease),transform .3s var(--ease),background-color .3s}
+.bt:hover{border-color:rgba(255,255,255,.18);transform:translateY(-3px)}
+.bt .bi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--blue-hi);background:var(--blue-soft);border:1px solid var(--blue-line);margin-bottom:16px}
+.bt .bi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bt b{display:block;color:var(--white);font-weight:500;font-size:16px;letter-spacing:-.01em}
+.bt span{display:block;margin-top:6px;color:var(--slate);font-size:14px;font-weight:300;line-height:1.5}
+.bt em{position:absolute;top:18px;right:18px;font:600 10px/1 var(--display);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-hi);
+  padding:5px 8px;border-radius:999px;border:1px solid var(--blue-line);background:var(--blue-soft)}
+.bt.hot{background:radial-gradient(120% 90% at 0% 0%,rgba(47,123,255,.14),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));border-color:var(--blue-line)}
+
+/* What's new */
+.newgrid{display:grid;grid-template-columns:.75fr 1.25fr;gap:64px;align-items:start}
+.newgrid .sticky{position:sticky;top:120px}
+.rel{display:flex;flex-direction:column;gap:12px}
+.rv{border-radius:22px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));padding:22px 24px}
+.rv.now{border-color:var(--blue-line);background:radial-gradient(100% 60% at 0% 0%,rgba(47,123,255,.13),transparent 65%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
+.rvh,.rv summary{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.rv summary{list-style:none;cursor:pointer}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary::after{content:"";margin-left:auto;align-self:center;width:12px;height:12px;flex:none;background:linear-gradient(var(--slate),var(--slate)) center/12px 1px no-repeat,linear-gradient(var(--slate),var(--slate)) center/1px 12px no-repeat;transition:transform .4s var(--ease)}
+.rv[open] summary::after{transform:rotate(45deg)}
+.rvh b,.rv summary b{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:-.03em;color:var(--white)}
+.rvh span,.rv summary span{font-size:13px;color:var(--slate-2)}
+.rv summary i{font-style:normal;color:var(--silver);font-size:15px;flex-basis:100%}
+.rvh em{font:600 10px/1 var(--display);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:6px 9px;border-radius:999px;background:linear-gradient(180deg,#4D8DFF,#1D57D6)}
+.rv ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.rv li{position:relative;padding-left:20px;color:var(--slate);font-size:15px;font-weight:300;line-height:1.5}
+.rv li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue-hi)}
+.rv li b{color:var(--silver);font-weight:500}
+.nstyles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.nstyles figure{margin:0}
+.nstyles .ph{aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--line-2);background:#000;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.nstyles video{width:100%;height:100%;object-fit:cover;display:block}
+.nstyles figcaption{margin-top:8px;font-size:12px;color:var(--slate);text-align:center}
+.nstyles figcaption b{display:block;color:var(--silver);font-weight:500;font-size:13px}
+
+/* pricing (1.5): a plan switcher next to Lifetime */
+#buy .plans{grid-template-columns:minmax(0,440px) minmax(0,360px)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid var(--line);margin:16px 0 4px}
+.seg button{position:relative;z-index:1;height:38px;border:0;background:none;font:inherit;font-size:13px;color:var(--slate);cursor:pointer;border-radius:10px;transition:color .25s;line-height:1.1}
+.seg button[aria-pressed=true]{color:var(--obs);font-weight:500}
+.seg .knob{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 4);border-radius:10px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F2F3F6 55%,#E2E5EC 100%);box-shadow:inset 0 1px 0 #fff,0 6px 18px -8px rgba(47,123,255,.6);transition:transform .45s var(--ease-out)}
+.plan .price b{transition:opacity .2s}
+.plan .per{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;color:var(--slate);font-size:14px}
+.plan .save{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;color:var(--blue-hi);background:var(--blue-soft);border:1px solid var(--blue-line)}
+.plan .save[hidden]{display:none}
+.plan .tag.life{color:#1a1306;background:linear-gradient(180deg,#FFF1B8,#E8B530);border-color:rgba(232,181,48,.6)}
+
+@media (max-width:980px){
+  .t5grid,.newgrid{grid-template-columns:1fr;gap:44px}
+  .newgrid .sticky{position:static}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .medal.m2{right:0}
+}
+@media (max-width:860px){#buy .plans{grid-template-columns:1fr;max-width:460px}}
+@media (max-width:620px){
+  .t5steps{grid-template-columns:1fr}
+  .medal{display:none}
+  .bento{grid-template-columns:1fr}
+  .spw{grid-template-columns:120px 1fr;gap:16px}
+  .ed-top{grid-template-columns:72px 1fr}
+  .nstyles{gap:8px}
+  .seg button{font-size:12px}
+  .rv{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){.medal,.ed-ph,.ed-prev .h{animation:none!important}}
 </style>
 </head>
 <body>
 <header class="nav" id="nav"><div class="bar">
   <a class="brand" href="./" aria-label="LOXEN CUT home"><img src="brand/lx3-logo.svg" alt="LOXEN CUT"></a>
-  <nav aria-label="Sections"><a href="#output">Clips</a><a href="#features">Features</a><a href="#studio">Studio</a><a href="#autopilot">Live</a><a href="#buy">Pricing</a><a href="#install">Install</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Sections"><a href="#output">Clips</a><a href="#top5">Top 5</a><a href="#editor">Editor</a><a href="#all">Features</a><a href="#autopilot">Live</a><a href="#buy">Pricing</a><a href="#new">What's new</a><a href="#faq">FAQ</a></nav>
   <a class="btn primary" href="#install">Download</a>
 </div></header>
 
@@ -509,6 +723,7 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
 <div class="hero" id="top">
   <div class="stage" id="stage" aria-hidden="true"></div>
   <div class="wrap"><div class="hero-copy">
+    <div style="--d:0s"><a class="newpill glass" href="#top5"><span class="nb">New</span><span class="lg">1.5: Top 5 countdowns and podcast captions</span><span class="sm">Top 5 countdowns are here</span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div>
     <p class="eyebrow">AI clipping studio for streamers</p>
     <h1 style="--d:.05s"><span class="line metal">Turn any stream into</span>
       <span class="pillrow"><span class="pill glass" id="pill"><span class="w" id="pillword">viral clips</span></span></span><span class="line soft">while it's still live.</span></h1>
@@ -524,8 +739,9 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
     <div class="tags" style="--d:.2s">
       <span class="glass"><svg viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,88Z"/></svg>AI clipping</span>
       <span class="glass"><svg viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm0-144a56,56,0,1,0,56,56A56.06,56.06,0,0,0,128,72Z"/></svg>Facecam split</span>
-      <span class="glass"><svg viewBox="0 0 256 256"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM72,168H56a8,8,0,0,1,0-16H72a8,8,0,0,1,0,16Zm128,0H104a8,8,0,0,1,0-16h96a8,8,0,0,1,0,16Z"/></svg>10 caption styles</span>
+      <span class="glass"><svg viewBox="0 0 256 256"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM72,168H56a8,8,0,0,1,0-16H72a8,8,0,0,1,0,16Zm128,0H104a8,8,0,0,1,0-16h96a8,8,0,0,1,0,16Z"/></svg>19 caption styles</span>
       <span class="glass"><svg viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Z"/></svg>Live clipping</span>
+      <span class="glass"><svg viewBox="0 0 256 256"><path d="M232,64H208V56a16,16,0,0,0-16-16H64A16,16,0,0,0,48,56v8H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64Z"/></svg>Top 5 countdowns</span>
       <span class="glass"><svg viewBox="0 0 256 256"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68Z"/></svg>Auto-post</span>
     </div>
   </div></div>
@@ -534,7 +750,7 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
 <section class="output center" id="output"><div class="wrap">
   <p class="eyebrow reveal">The output</p>
   <h2 class="reveal">Clips that look <em>finished</em> the moment they arrive.</h2>
-  <p class="sub reveal">Word-by-word captions, a hook on top, cut to 9:16. Ten caption styles, all rendered by LOXEN CUT itself.</p>
+  <p class="sub reveal">Word-by-word captions, a hook on top, cut to 9:16. Nineteen caption styles, all rendered by LOXEN CUT itself.</p>
   <div class="showroom glass reveal">
     <div class="reel">
       <figure><div class="phone"><video src="brand/style-bounce.mp4" poster="brand/style-bounce.jpg" autoplay muted loop playsinline preload="metadata"></video></div><figcaption><b>Bounce</b>energetic, word by word</figcaption></figure>
@@ -543,14 +759,14 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
     </div>
     <div class="tryout">
       <div class="trypick">
-        <p class="trylead">Try them: tap a style.</p>
-        <div class="styles" role="group" aria-label="All ten caption styles"><button type="button" class="sty" data-sty="bounce" aria-pressed="true">Bounce</button><button type="button" class="sty" data-sty="hype" aria-pressed="false">Hype</button><button type="button" class="sty" data-sty="clean" aria-pressed="false">Clean</button><button type="button" class="sty" data-sty="box" aria-pressed="false">Box</button><button type="button" class="sty" data-sty="spotlight" aria-pressed="false">Spotlight</button><button type="button" class="sty" data-sty="karaoke" aria-pressed="false">Karaoke</button><button type="button" class="sty" data-sty="cinema" aria-pressed="false">Cinema</button><button type="button" class="sty" data-sty="comic" aria-pressed="false">Comic</button><button type="button" class="sty" data-sty="neon" aria-pressed="false">Neon</button><button type="button" class="sty" data-sty="subtitle" aria-pressed="false">Subtitle</button></div>
-        <p class="trynote" id="trynote">Energetic, word by word: each word pops in as it's said.</p>
+        <p class="trylead">Try all 19: tap a style.</p>
+        <div class="styles" role="group" aria-label="All 19 caption styles"><button type="button" class="sty new" data-sty="podcast" aria-pressed="true">Podcast</button><button type="button" class="sty new" data-sty="punch" aria-pressed="false">Italic punch</button><button type="button" class="sty new" data-sty="gold" aria-pressed="false">Gold</button><button type="button" class="sty" data-sty="glow" aria-pressed="false">Glow</button><button type="button" class="sty" data-sty="bounce" aria-pressed="false">Bounce</button><button type="button" class="sty" data-sty="hype" aria-pressed="false">Hype</button><button type="button" class="sty" data-sty="clean" aria-pressed="false">Clean</button><button type="button" class="sty" data-sty="boxed" aria-pressed="false">Box</button><button type="button" class="sty" data-sty="spotlight" aria-pressed="false">One word</button><button type="button" class="sty" data-sty="karaoke" aria-pressed="false">Karaoke</button><button type="button" class="sty" data-sty="cinema" aria-pressed="false">Cinema</button><button type="button" class="sty" data-sty="comic" aria-pressed="false">Comic</button><button type="button" class="sty" data-sty="neon" aria-pressed="false">Neon</button><button type="button" class="sty" data-sty="subtitle" aria-pressed="false">Subtitle</button><button type="button" class="sty" data-sty="heavy" aria-pressed="false">Heavy</button><button type="button" class="sty" data-sty="marker" aria-pressed="false">Marker</button><button type="button" class="sty" data-sty="glass" aria-pressed="false">Glass</button><button type="button" class="sty" data-sty="stack" aria-pressed="false">Stack</button><button type="button" class="sty" data-sty="typewriter" aria-pressed="false">Typewriter</button></div>
+        <p class="trynote" id="trynote">New: the podcast Short look. One line at a time, one key word glowing in a new colour each phrase.</p>
       </div>
       <div class="tryphone" aria-hidden="true">
         <div class="tp-scene"><i class="tp-sun"></i><i class="tp-hill a"></i><i class="tp-hill b"></i><i class="tp-cam"></i></div>
         <span class="tp-hook">HE ACTUALLY PULLED IT OFF 😭</span>
-        <div class="tp-cap" id="tpcap" data-sty="bounce"></div>
+        <div class="tp-cap up" id="tpcap" data-sty="podcast"></div>
         <i class="tp-bar"><b></b></i>
       </div>
     </div>
@@ -558,11 +774,40 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
 </div></section>
 
 <div class="stats" aria-label="LOXEN CUT in numbers"><div class="wrap statgrid">
-  <div class="stat reveal"><b><span class="count" data-to="10">10</span></b><span>caption styles</span></div>
-  <div class="stat reveal" style="--d:.08s"><b><span class="count" data-to="8">8</span></b><span>kinds of moment to look for</span></div>
+  <div class="stat reveal"><b><span class="count" data-to="19">19</span></b><span>caption styles</span></div>
+  <div class="stat reveal" style="--d:.08s"><b><span class="count" data-to="9">9</span></b><span>kinds of moment to look for</span></div>
   <div class="stat reveal" style="--d:.16s"><b><span class="count" data-to="3">3</span></b><span>places to post: Shorts, Reels, TikTok</span></div>
   <div class="stat reveal" style="--d:.24s"><b><span class="count" data-to="0">0</span></b><span>per-clip fees, ever</span></div>
 </div></div>
+
+
+<section id="top5" class="top5"><div class="wrap t5grid">
+  <div class="t5copy">
+    <p class="eyebrow reveal">New in 1.5 · Top 5</p>
+    <h2 class="reveal">One stream. <em>Its best moments, counted down.</em></h2>
+    <p class="sub reveal">Paste a stream and LOXEN CUT makes one Short of its top moments, from #5 up to #1. The ranked list fills in as each moment plays, every moment is cut tight, and each one lands on its payoff with a pause and the FAAH.</p>
+    <div class="t5pick glass reveal" style="--d:.08s">
+      <div class="t5row" role="group" aria-label="How many moments"><small>Count</small>
+        <button type="button" class="chip" data-n="3" aria-pressed="false">Top 3</button><button type="button" class="chip" data-n="5" aria-pressed="true">Top 5</button><button type="button" class="chip" data-n="7" aria-pressed="false">Top 7</button><button type="button" class="chip" data-n="10" aria-pressed="false">Top 10</button></div>
+      <div class="t5row" role="group" aria-label="Kind of moment"><small>Kind</small>
+        <button type="button" class="chip" data-k="funny" aria-pressed="true">Funniest</button><button type="button" class="chip" data-k="fails" aria-pressed="false">Fails</button><button type="button" class="chip" data-k="rage" aria-pressed="false">Rage</button><button type="button" class="chip" data-k="clutch" aria-pressed="false">Clutch</button><button type="button" class="chip" data-k="scary" aria-pressed="false">Scary</button><button type="button" class="chip" data-k="wholesome" aria-pressed="false">Wholesome</button></div>
+      <div class="t5title" aria-live="polite"><small>The title on your Short</small><b id="t5t"><span id="t5a">RANKING THE <span class="k">FUNNIEST</span></span><br><span class="s">STREAMER</span> <span id="t5b">MOMENTS</span></b></div>
+    </div>
+    <ol class="t5steps reveal" style="--d:.14s">
+      <li><b>Reads the whole stream</b><span>Words, loudness, chat going wild and the moments viewers replayed most.</span></li>
+      <li><b>Picks and ranks</b><span>The AI chooses the best of that kind, puts them in order and names each one.</span></li>
+      <li><b>Cuts the boring bits</b><span>Each moment starts at the setup, skips dead air and stops on the reaction.</span></li>
+      <li><b>One Short, ready to post</b><span>Title, list, captions and credit on screen, plus a title and description.</span></li>
+    </ol>
+  </div>
+  <div class="t5stage reveal" style="--d:.1s">
+    <div class="t5phone"><video id="t5v" src="brand/top5-demo.mp4" poster="brand/top5-demo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Top 5 Short made by LOXEN CUT from a real stream"></video>
+      <button type="button" class="sound" id="t5s" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM144,207.64,84.91,161.69A7.94,7.94,0,0,0,80,160H32V96H80a7.94,7.94,0,0,0,4.91-1.69L144,48.36ZM200,104v48a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm32-16v80a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Z"/></svg><span>Tap for sound</span></button></div>
+    <div class="medal glass g m1"><i>1</i><span><b>Gold for #1</b>Silver and bronze below</span></div>
+    <div class="medal glass s m2"><i><svg viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></i><span><b>Pause + FAAH</b>On every payoff</span></div>
+    <div class="medal glass b m3"><i>5</i><span><b>Counted down</b>From last place up</span></div>
+  </div>
+</div></section>
 
 <section class="streams center" id="streams">
   <div class="wrap">
@@ -592,6 +837,36 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
   </div>
 </div></section>
 
+
+<section id="editor" class="center"><div class="wrap">
+  <p class="eyebrow reveal">Make it yours</p>
+  <h2 class="reveal">A real editor. <em>And a cut made for talk.</em></h2>
+  <p class="sub reveal">Fix any clip in seconds, or let Spotlight Cut turn a debate or a podcast into a reel that glows.</p>
+  <div class="duo" style="text-align:left">
+    <div class="card reveal"><span class="kicker">The Editor</span><h3>Change anything, then make it again</h3><p>Cut out any part, take out every um, uh and pause in one click, fix a caption word, rewrite the big text and drag it where you want. The song gets its own lane, with a volume line you drag like in a video app.</p>
+      <div class="art" aria-hidden="true"><div class="ed">
+        <div class="ed-top"><div class="ed-prev"><span class="h"></span><span class="c"></span></div>
+          <div class="ed-tools"><span class="on">Remove ums</span><span>Trim</span><span>Fix a word</span><span>Big text</span><span>Where things go</span><span>Cover</span><span>Captions on/off</span></div></div>
+        <div class="ed-tl">
+          <div class="lane"><small>Video</small><div class="trk"><i style="--l:0%;--w:37%"></i><i class="cut" style="--l:37.5%;--w:9%"></i><i style="--l:47%;--w:53%"></i></div></div>
+          <div class="lane"><small>Words</small><div class="trk w"><i class="" style="--l:2.0%;--w:6.2%"></i><i class="" style="--l:9.6%;--w:6.2%"></i><i class="" style="--l:17.2%;--w:6.2%"></i><i class="um" style="--l:24.8%;--w:6.2%"></i><i class="" style="--l:32.4%;--w:6.2%"></i><i class="" style="--l:40.0%;--w:6.2%"></i><i class="" style="--l:47.6%;--w:6.2%"></i><i class="" style="--l:55.2%;--w:6.2%"></i><i class="" style="--l:62.8%;--w:6.2%"></i><i class="um" style="--l:70.4%;--w:6.2%"></i><i class="" style="--l:78.0%;--w:6.2%"></i><i class="" style="--l:85.6%;--w:6.2%"></i><i class="" style="--l:93.2%;--w:6.2%"></i></div></div>
+          <div class="lane"><small>Sound</small><div class="trk"><svg aria-hidden="true"><g fill="rgba(110,168,255,.7)"><rect x="0.00%" y="4.2" width="0.94%" height="15.6" rx="1"/><rect x="1.56%" y="3.8" width="0.94%" height="16.4" rx="1"/><rect x="3.12%" y="6.1" width="0.94%" height="11.8" rx="1"/><rect x="4.69%" y="10.2" width="0.94%" height="3.6" rx="1"/><rect x="6.25%" y="7.9" width="0.94%" height="8.2" rx="1"/><rect x="7.81%" y="6.7" width="0.94%" height="10.6" rx="1"/><rect x="9.38%" y="6.4" width="0.94%" height="11.2" rx="1"/><rect x="10.94%" y="8.4" width="0.94%" height="7.3" rx="1"/><rect x="12.50%" y="8.0" width="0.94%" height="8.0" rx="1"/><rect x="14.06%" y="4.5" width="0.94%" height="14.9" rx="1"/><rect x="15.62%" y="3.4" width="0.94%" height="17.3" rx="1"/><rect x="17.19%" y="4.9" width="0.94%" height="14.2" rx="1"/><rect x="18.75%" y="8.3" width="0.94%" height="7.5" rx="1"/><rect x="20.31%" y="5.2" width="0.94%" height="13.7" rx="1"/><rect x="21.88%" y="3.6" width="0.94%" height="16.9" rx="1"/><rect x="23.44%" y="4.6" width="0.94%" height="14.8" rx="1"/><rect x="25.00%" y="8.0" width="0.94%" height="8.0" rx="1"/><rect x="26.56%" y="8.9" width="0.94%" height="6.2" rx="1"/><rect x="28.12%" y="6.8" width="0.94%" height="10.3" rx="1"/><rect x="29.69%" y="6.4" width="0.94%" height="11.3" rx="1"/><rect x="31.25%" y="7.4" width="0.94%" height="9.3" rx="1"/><rect x="32.81%" y="10.1" width="0.94%" height="3.8" rx="1"/><rect x="34.38%" y="6.0" width="0.94%" height="11.9" rx="1"/><rect x="35.94%" y="3.6" width="0.94%" height="16.7" rx="1"/><rect x="37.50%" y="3.9" width="0.94%" height="16.2" rx="1"/><rect x="39.06%" y="6.6" width="0.94%" height="10.9" rx="1"/><rect x="40.62%" y="6.6" width="0.94%" height="10.9" rx="1"/><rect x="42.19%" y="3.9" width="0.94%" height="16.1" rx="1"/><rect x="43.75%" y="3.7" width="0.94%" height="16.6" rx="1"/><rect x="45.31%" y="6.1" width="0.94%" height="11.8" rx="1"/><rect x="46.88%" y="10.1" width="0.94%" height="3.7" rx="1"/><rect x="48.44%" y="7.4" width="0.94%" height="9.1" rx="1"/><rect x="50.00%" y="6.4" width="0.94%" height="11.1" rx="1"/><rect x="51.56%" y="6.8" width="0.94%" height="10.5" rx="1"/><rect x="53.12%" y="8.9" width="0.94%" height="6.3" rx="1"/><rect x="54.69%" y="8.0" width="0.94%" height="8.1" rx="1"/><rect x="56.25%" y="4.6" width="0.94%" height="14.9" rx="1"/><rect x="57.81%" y="3.5" width="0.94%" height="17.0" rx="1"/><rect x="59.38%" y="5.1" width="0.94%" height="13.7" rx="1"/><rect x="60.94%" y="8.3" width="0.94%" height="7.5" rx="1"/><rect x="62.50%" y="4.9" width="0.94%" height="14.2" rx="1"/><rect x="64.06%" y="3.4" width="0.94%" height="17.2" rx="1"/><rect x="65.62%" y="4.6" width="0.94%" height="14.8" rx="1"/><rect x="67.19%" y="8.1" width="0.94%" height="7.9" rx="1"/><rect x="68.75%" y="8.4" width="0.94%" height="7.2" rx="1"/><rect x="70.31%" y="6.5" width="0.94%" height="11.1" rx="1"/><rect x="71.88%" y="6.7" width="0.94%" height="10.7" rx="1"/><rect x="73.44%" y="7.8" width="0.94%" height="8.3" rx="1"/><rect x="75.00%" y="10.1" width="0.94%" height="3.7" rx="1"/><rect x="76.56%" y="6.0" width="0.94%" height="12.0" rx="1"/><rect x="78.12%" y="3.8" width="0.94%" height="16.5" rx="1"/><rect x="79.69%" y="4.2" width="0.94%" height="15.7" rx="1"/><rect x="81.25%" y="6.9" width="0.94%" height="10.3" rx="1"/><rect x="82.81%" y="6.3" width="0.94%" height="11.4" rx="1"/><rect x="84.38%" y="3.7" width="0.94%" height="16.5" rx="1"/><rect x="85.94%" y="3.6" width="0.94%" height="16.8" rx="1"/><rect x="87.50%" y="6.1" width="0.94%" height="11.8" rx="1"/><rect x="89.06%" y="9.7" width="0.94%" height="4.7" rx="1"/><rect x="90.62%" y="7.0" width="0.94%" height="10.0" rx="1"/><rect x="92.19%" y="6.1" width="0.94%" height="11.7" rx="1"/><rect x="93.75%" y="7.2" width="0.94%" height="9.6" rx="1"/><rect x="95.31%" y="9.4" width="0.94%" height="5.3" rx="1"/><rect x="96.88%" y="7.9" width="0.94%" height="8.2" rx="1"/><rect x="98.44%" y="4.6" width="0.94%" height="14.8" rx="1"/></g></svg></div></div>
+          <div class="lane"><small>Music</small><div class="trk"><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 24"><g fill="rgba(255,255,255,.18)"><rect x="0.00" y="9.6" width="1.2" height="4.8"/><rect x="2.08" y="6.9" width="1.2" height="10.2"/><rect x="4.17" y="4.9" width="1.2" height="14.2"/><rect x="6.25" y="4.0" width="1.2" height="16.0"/><rect x="8.33" y="4.5" width="1.2" height="15.0"/><rect x="10.42" y="6.2" width="1.2" height="11.5"/><rect x="12.50" y="8.8" width="1.2" height="6.4"/><rect x="14.58" y="7.6" width="1.2" height="8.7"/><rect x="16.67" y="5.4" width="1.2" height="13.3"/><rect x="18.75" y="4.1" width="1.2" height="15.7"/><rect x="20.83" y="4.2" width="1.2" height="15.5"/><rect x="22.92" y="5.6" width="1.2" height="12.7"/><rect x="25.00" y="8.0" width="1.2" height="7.9"/><rect x="27.08" y="8.4" width="1.2" height="7.2"/><rect x="29.17" y="5.9" width="1.2" height="12.2"/><rect x="31.25" y="4.3" width="1.2" height="15.3"/><rect x="33.33" y="4.1" width="1.2" height="15.9"/><rect x="35.42" y="5.1" width="1.2" height="13.7"/><rect x="37.50" y="7.3" width="1.2" height="9.4"/><rect x="39.58" y="9.2" width="1.2" height="5.6"/><rect x="41.67" y="6.6" width="1.2" height="10.9"/><rect x="43.75" y="4.7" width="1.2" height="14.7"/><rect x="45.83" y="4.0" width="1.2" height="16.0"/><rect x="47.92" y="4.7" width="1.2" height="14.6"/><rect x="50.00" y="6.6" width="1.2" height="10.8"/><rect x="52.08" y="9.2" width="1.2" height="5.5"/><rect x="54.17" y="7.2" width="1.2" height="9.5"/><rect x="56.25" y="5.1" width="1.2" height="13.8"/><rect x="58.33" y="4.1" width="1.2" height="15.9"/><rect x="60.42" y="4.4" width="1.2" height="15.3"/><rect x="62.50" y="6.0" width="1.2" height="12.1"/><rect x="64.58" y="8.4" width="1.2" height="7.1"/><rect x="66.67" y="8.0" width="1.2" height="8.0"/><rect x="68.75" y="5.6" width="1.2" height="12.8"/><rect x="70.83" y="4.2" width="1.2" height="15.6"/><rect x="72.92" y="4.1" width="1.2" height="15.7"/><rect x="75.00" y="5.4" width="1.2" height="13.2"/><rect x="77.08" y="7.7" width="1.2" height="8.6"/><rect x="79.17" y="8.8" width="1.2" height="6.5"/><rect x="81.25" y="6.2" width="1.2" height="11.6"/><rect x="83.33" y="4.5" width="1.2" height="15.0"/><rect x="85.42" y="4.0" width="1.2" height="16.0"/><rect x="87.50" y="4.9" width="1.2" height="14.2"/><rect x="89.58" y="7.0" width="1.2" height="10.1"/><rect x="91.67" y="9.6" width="1.2" height="4.9"/><rect x="93.75" y="6.9" width="1.2" height="10.3"/><rect x="95.83" y="4.9" width="1.2" height="14.3"/><rect x="97.92" y="4.0" width="1.2" height="16.0"/></g><polyline points="0,17 30,15 62,7 80,9 100,5" fill="none" stroke="#FFD76B" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></div></div>
+          <span class="ed-ph"></span>
+        </div>
+      </div></div></div>
+    <div class="card reveal" style="--d:.1s"><span class="kicker">Spotlight Cut</span><h3>For debates and podcasts</h3><p>A clip type with its own look: all-caps captions with one glowing word, a warm bright grade, a flash on every speaker change, a song that rises to the best moment and an end card that asks for the follow.</p>
+      <div class="art"><div class="spw">
+        <div class="sp-phone" aria-hidden="true"><span class="pp a"></span><span class="pp b"></span><span class="bloom"></span><div class="sp-cap" id="spcap"></div><span class="sp-flash" id="spflash"></span><div class="sp-end" id="spend">FOLLOW FOR MORE<small>@YOURCHANNEL</small></div></div>
+        <ul class="splist">
+          <li><i style="--c:#FF3C3C"></i><span><b>Glow captions</b>One key word a line, its colour changing each time</span></li>
+          <li><i style="--c:#FFFFFF"></i><span><b>Flash or dip</b>On every cut and every speaker change</span></li>
+          <li><i style="--c:#FFD76B"></i><span><b>Music on the beat</b>Quiet under the voice, a hit on the payoff</span></li>
+          <li><i style="--c:#3DFF6E"></i><span><b>End card</b>The last frame, blurred, with your handle</span></li>
+        </ul></div></div></div>
+  </div>
+</div></section>
+
 <section id="studio" class="center studio"><div class="wrap">
   <p class="eyebrow reveal">The studio</p>
   <h2 class="reveal">Every clip, ready to post. <em>On your own computer.</em></h2>
@@ -599,6 +874,31 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
   <div class="window glass reveal" id="window">
     <div class="wbar"><i></i><i></i><i></i><span class="addr">LOXEN CUT</span></div>
     <img src="brand/studio-shot.jpg" width="1800" height="1125" alt="The LOXEN CUT studio: a video with four finished clips, each with a score, a hook, captions and a Post button" loading="lazy">
+  </div>
+</div></section>
+
+
+<section id="all" class="center"><div class="wrap">
+  <p class="eyebrow reveal">Everything inside</p>
+  <h2 class="reveal">One app. <em>Every tool a clipper needs.</em></h2>
+  <p class="sub reveal">Every plan, and the free trial, comes with all of it.</p>
+  <div class="bento">
+    <div class="bt hot reveal" style="--d:0.00s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></span><em>New</em><b>Top 5 countdowns</b><span>One Short of a stream's best moments, #5 to #1, each ending on the FAAH.</span></div>
+    <div class="bt hot reveal" style="--d:0.05s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></svg></span><em>3 new</em><b>19 caption styles</b><span>Podcast, Italic punch and Gold join Bounce, Hype, Karaoke, Neon and more.</span></div>
+    <div class="bt reveal" style="--d:0.10s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg></span><em>New</em><b>Big text, your font</b><span>Six fonts, or no box at all: Glow or Plain.</span></div>
+    <div class="bt reveal" style="--d:0.15s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16.5" cy="12" r="3"/></svg></span><em>New</em><b>Captions on or off</b><span>One tap on the live preview, or per clip in the Editor.</span></div>
+    <div class="bt reveal" style="--d:0.00s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Live preview</b><span>Your video laid out like the clip, changing as you pick each option.</span></div>
+    <div class="bt reveal" style="--d:0.05s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h18"/><circle cx="12" cy="6.5" r="1.6"/></svg></span><b>Facecam split</b><span>Finds the streamer's camera, even a cut-out, and puts it above the game.</span></div>
+    <div class="bt reveal" style="--d:0.10s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 12h14"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="16.5" r="1.6"/></svg></span><b>Two speakers</b><span>Podcasts and debates: each speaker gets their own half of the screen.</span></div>
+    <div class="bt reveal" style="--d:0.15s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><b>Spotlight Cut</b><span>Glowing captions, a flash on every cut and a song that rises to the payoff.</span></div>
+    <div class="bt reveal" style="--d:0.00s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span><b>Long video (Mac)</b><span>Two or three streams into one 7 to 10 minute YouTube video, with chapters.</span></div>
+    <div class="bt reveal" style="--d:0.05s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><b>What viewers loved</b><span>YouTube's Most replayed, chat going wild and Twitch viewer clips steer the picks.</span></div>
+    <div class="bt reveal" style="--d:0.10s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/></svg></span><b>Learns your taste</b><span>A thumbs up or down on any clip, remembered for each streamer.</span></div>
+    <div class="bt reveal" style="--d:0.15s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><b>Shorts or Reels mode</b><span>Picks, scores and writes each clip the way that platform rewards.</span></div>
+    <div class="bt reveal" style="--d:0.00s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v12h7v4H5z"/><rect x="13" y="4" width="6" height="6"/></svg></span><b>Logos and watermarks</b><span>Your handle or logo, dragged exactly where you want it.</span></div>
+    <div class="bt reveal" style="--d:0.05s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9v6M7 12h3M10 9v6M13.5 9v6h1.5a3 3 0 0 0 0-6z"/></svg></span><b>Up to 4K sources</b><span>Download in up to 4K; facecam clips at up to 2K for a sharper camera.</span></div>
+    <div class="bt reveal" style="--d:0.10s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg></span><b>Clean sound</b><span>Remove silences, bleep or mute swears and clean up the voice.</span></div>
+    <div class="bt reveal" style="--d:0.15s"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><b>Any AI you like</b><span>Gemini, OpenAI, Claude, Grok, OpenRouter or a local model. Busy? It switches.</span></div>
   </div>
 </div></section>
 
@@ -611,7 +911,7 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
       <div class="art" aria-hidden="true"><div class="mock"><div class="liverow"><span class="livepill"><span class="dot"></span>LIVE</span>Checking the last few minutes</div>
         <div class="eq"><i style="--i:0;--h:30%"></i><i style="--i:1;--h:62%"></i><i style="--i:2;--h:38%"></i><i style="--i:3;--h:84%"></i><i style="--i:4;--h:41%"></i><i style="--i:5;--h:70%"></i><i style="--i:6;--h:35%"></i><i style="--i:7;--h:96%"></i><i style="--i:8;--h:52%"></i><i style="--i:9;--h:66%"></i><i style="--i:10;--h:28%"></i><i style="--i:11;--h:74%"></i><i style="--i:12;--h:45%"></i><i style="--i:13;--h:88%"></i></div></div></div></div>
     <div class="card reveal" style="--d:.1s"><span class="kicker">Moment types</span><h3>Tell it what to look for</h3><p>Funny bits, fails or clutch plays. It learns your taste too: clips you post count as keepers, clips you delete as misses.</p>
-      <div class="art"><div class="moments" aria-label="Kinds of moment"><span class="on">Anything</span><span>Funny</span><span>Fails</span><span>Clutch</span><span>Rage</span><span>Scary</span><span>Hot takes</span><span>Storytime</span><span>Wholesome</span></div></div></div>
+      <div class="art"><div class="moments" aria-label="Kinds of moment"><span class="on">Anything</span><span>Funny</span><span>Fails</span><span>Clutch</span><span>Rage</span><span>Scary</span><span>Hot takes</span><span>Debates</span><span>Storytime</span><span>Wholesome</span></div></div></div>
     <div class="card reveal" style="--d:.2s"><span class="kicker">Posting</span><h3>Posted on your schedule</h3><p>Connect YouTube, Instagram and TikTok once. Queue clips or let them post themselves, spaced out, with a daily cap.</p>
       <div class="art" aria-hidden="true"><div class="mock rows"><div class="lab">Queue</div>
         <div><img class="th" src="brand/queue-1.jpg" alt="" loading="lazy"><span><b>Speed is making a defender</b><small>YouTube Shorts</small></span><span class="st done">Posted</span></div>
@@ -638,14 +938,31 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
   <div class="panel" id="panel" role="tabpanel"></div>
 </div></section>
 
-<section id="install" class="band center"><div class="wrap">
+
+<section id="new" class="band"><div class="wrap newgrid">
+  <div class="sticky reveal"><p class="eyebrow">What's new</p><h2>Better <em>almost every week.</em></h2><p class="sub">Updates are built in: LOXEN CUT tells you when a new version is out, you press Update now, and your videos, clips and settings stay as they are.</p></div>
+  <div class="rel reveal" style="--d:.08s">
+      <article class="rv now"><div class="rvh"><b>1.5</b><span>3 December 2026</span><em>Latest</em></div><ul><li><b>Top 5:</b> one Short of a stream's best moments, counted down from #5 to #1, the list filling in as it plays</li><li>Every moment cut tight, the boring bits taken out, ending on its payoff with a pause and the FAAH</li><li>Three caption styles from podcast Shorts: <b>Podcast</b>, <b>Italic punch</b> and <b>Gold</b></li><li>Choose the big text's font, or show it without a box: Glow or Plain</li><li>Captions on or off with one tap on the live preview</li><li>Downloads of long streams can no longer get stuck</li></ul>
+      <div class="nstyles" aria-label="The three new caption styles">
+        <figure><div class="ph"><video src="brand/style-podcast.mp4" poster="brand/style-podcast.jpg" autoplay muted loop playsinline preload="none"></video></div><figcaption><b>Podcast</b>one glowing word</figcaption></figure>
+        <figure><div class="ph"><video src="brand/style-punch.mp4" poster="brand/style-punch.jpg" autoplay muted loop playsinline preload="none"></video></div><figcaption><b>Italic punch</b>words that slam in</figcaption></figure>
+        <figure><div class="ph"><video src="brand/style-gold.mp4" poster="brand/style-gold.jpg" autoplay muted loop playsinline preload="none"></video></div><figcaption><b>Gold</b>a golden glow</figcaption></figure>
+      </div></article>
+      <details class="rv"><summary><b>1.4</b><span>28 November 2026</span><i>Spotlight Cut, music and captions on or off</i></summary><ul><li><b>Spotlight Cut</b> for debates and podcasts: glowing captions with one coloured word, a warm bright look, a flash on every speaker change and an end card</li><li>Background music that stays under the voice and rises to the best moment, with a beat landing on it</li><li>The Editor's music lane: drag the volume line, trim the song, pick where it starts</li><li>Captions on or off, in Options, creator settings and the Editor</li></ul></details>
+      <details class="rv"><summary><b>1.3</b><span>26 November 2026</span><i>The Editor and the live preview</i></summary><ul><li><b>Editor:</b> cut out any part, take out um, uh and pauses in one click, fix a caption word, change the big text</li><li><b>Live preview</b> next to Options: your video laid out like the clip, changing as you pick</li><li>Set the facecam and the game on the video itself</li><li>Always the number of clips you ask for, debates and podcasts too</li><li>Five new caption styles: Heavy, Marker, Glass, Stack and Typewriter, and Cmd+K to find anything</li></ul></details>
+      <details class="rv"><summary><b>1.2</b><span>25 November 2026</span><i>A sharper brain and your taste</i></summary><ul><li>Better moments for about half the AI tokens</li><li>New hooks: specific to each clip, a different style every time, the key word in colour</li><li>Thumbs up or down on every clip: LOXEN CUT learns what you like for each streamer</li><li>Finds silent moments from the picture: crashes, explosions and jump scares</li><li>Mac: <b>Long video</b>, two or three streams into one YouTube video with chapters and thumbnails</li></ul></details>
+      <details class="rv"><summary><b>1.1</b><span>23 November 2026</span><i>Made for Shorts and Reels</i></summary><ul><li>Works out the kind of video first (gaming, IRL, just chatting, podcast, debate)</li><li>YouTube Shorts and Instagram Reels modes, each picking and writing clips the way that platform rewards</li><li>Moments viewers already proved: YouTube's Most replayed and Twitch viewer clips</li><li>Logo watermarks, big text sizes, and drag everything where you want it</li></ul></details>
+  </div>
+</div></section>
+
+<section id="install" class="center"><div class="wrap">
   <p class="eyebrow reveal">Download</p>
   <h2 class="reveal">Get LOXEN CUT <em>on your computer.</em></h2>
   <div class="dl reveal" id="dl">
     <a class="btn" data-get="mac" href="https://github.com/harshxt01/loxen-cut-releases/releases/latest/download/LOXEN-CUT-mac.dmg"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>Download for Mac</a>
     <a class="btn" data-get="win" href="https://github.com/harshxt01/loxen-cut-releases/releases/latest/download/LOXEN-CUT-Setup-windows.exe"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>Download for Windows</a>
   </div>
-  <p class="dlnote reveal">Try it free with 2 videos, then <a href="#buy">$24.99 a year or $59.99 for life</a>. Macs with Apple chips (M1 to M6), and Windows 10 and 11 (64-bit).</p>
+  <p class="dlnote reveal">Try it free with 2 videos, then <a href="#buy">from $4.99 a month, or $149.99 for life</a>. Macs with Apple chips (M1 to M6), and Windows 10 and 11 (64-bit).</p>
   <div class="tabs reveal" role="tablist" aria-label="Your computer" id="ostabs">
     <button class="tab" role="tab" data-os="mac" aria-selected="true">Mac</button><button class="tab" role="tab" data-os="win" aria-selected="false">Windows</button></div>
   <div class="install">
@@ -678,11 +995,15 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
   <h2 class="reveal">Try it free. <em>Keep it for good.</em></h2>
   <p class="sub reveal">Start with 2 free videos and every feature. When you're sure, pick a plan.</p>
   <div class="plans reveal">
-    <article class="plan"><h3>Yearly</h3><p class="price"><b>$24.99</b><span>a year</span></p>
-      <p class="pnote">Everything in LOXEN CUT for 12 months.</p><ul><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Unlimited videos and live recordings</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>The AI editor: hooks, titles, hashtags</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>YouTube Shorts and Instagram Reels modes</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Facecam split, two speakers, 10 caption styles</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Posting to YouTube, Instagram and TikTok</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Every update while your plan lasts</li></ul>
-      <a class="btn" href="https://discord.gg/zdYPRv99kn" target="_blank" rel="noopener">Buy yearly on Discord</a></article>
-    <article class="plan best"><span class="tag">Best value</span><h3>Lifetime</h3><p class="price"><b>$59.99</b><span>once</span></p>
-      <p class="pnote">Pay once, keep it, with every update.</p><ul><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Unlimited videos and live recordings</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>The AI editor: hooks, titles, hashtags</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>YouTube Shorts and Instagram Reels modes</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Facecam split, two speakers, 10 caption styles</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Posting to YouTube, Instagram and TikTok</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Every update, for good</li></ul>
+    <article class="plan" id="tplan"><h3>Pick your time</h3>
+      <div class="seg" role="group" aria-label="Plan length"><span class="knob" aria-hidden="true"></span>
+        <button type="button" data-m="1" aria-pressed="false">1 month</button><button type="button" data-m="3" aria-pressed="false">3 months</button><button type="button" data-m="6" aria-pressed="false">6 months</button><button type="button" data-m="12" aria-pressed="true">1 year</button></div>
+      <p class="price"><b id="tprice">$39.99</b><span id="tfor">for 1 year</span></p>
+      <p class="per"><span id="tper">$3.33 a month</span><span class="save" id="tsave">Save 33%</span></p>
+      <ul><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Unlimited videos and live recordings</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Top 5 countdowns and the Editor</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>The AI editor: hooks, titles, hashtags</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Facecam split, two speakers, 19 caption styles</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Posting to YouTube, Instagram and TikTok</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Every update while your plan lasts</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Never renews by itself: nothing is charged automatically</li></ul>
+      <a class="btn" id="tbuy" href="https://discord.gg/zdYPRv99kn" target="_blank" rel="noopener">Buy 1 year on Discord</a></article>
+    <article class="plan best"><span class="tag life">Pay once</span><h3>Lifetime</h3><p class="price"><b>$149.99</b><span>once</span></p>
+      <p class="pnote">Keep LOXEN CUT for good, with every update.</p><ul><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Unlimited videos and live recordings</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Top 5 countdowns and the Editor</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>The AI editor: hooks, titles, hashtags</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Facecam split, two speakers, 19 caption styles</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Posting to YouTube, Instagram and TikTok</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Every update, for good</li><li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>No renewals, ever</li></ul>
       <a class="btn primary" href="https://discord.gg/zdYPRv99kn" target="_blank" rel="noopener">Buy lifetime on Discord</a></article>
   </div>
   <ol class="how reveal">
@@ -697,7 +1018,9 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
 <section id="faq"><div class="wrap faqgrid">
   <div class="reveal"><p class="eyebrow">FAQ</p><h2>Questions, <em>answered.</em></h2><p class="sub">What people ask before their first stream goes through LOXEN CUT.</p></div>
   <div class="reveal" style="--d:.1s">
-    <details open><summary>How much does it cost?</summary><p>Try it free with 2 videos, every feature included. Then it's $24.99 a year, or $59.99 once for life. No per-clip fees: it runs on your own computer, and if you use an AI service you pay that service directly for what you use. <a href="#buy">See plans</a>.</p></details>
+    <details open><summary>How much does it cost?</summary><p>Try it free with 2 videos, every feature included. Then pick a time: $4.99 for 1 month, $12.99 for 3 months, $23.99 for 6 months or $39.99 for a year. Or pay $149.99 once for life. No per-clip fees: it runs on your own computer, and if you use an AI service you pay that service directly for what you use. <a href="#buy">See plans</a>.</p></details>
+    <details><summary>Does my plan renew by itself?</summary><p>No. You buy a code for the time you want and nothing is ever charged automatically. When your time is up, LOXEN CUT still opens so you can download the clips you made; buy another plan, or Lifetime, to keep making new ones.</p></details>
+    <details><summary>What is Top 5?</summary><p>Paste a stream, pick how many moments (3, 5, 7 or 10) and what kind (funniest, fails, rage, clutch and more). LOXEN CUT makes one vertical Short counting them down from last place to #1, with the ranked list on screen, captions, and a pause with the FAAH sound on every payoff. A title and description come with it.</p></details>
     <details><summary>How do I buy it?</summary><p>Join the <a href="https://discord.gg/zdYPRv99kn" rel="noopener" target="_blank">LOXEN Discord</a> and open a ticket. Once you've paid, you get an activation code. Enter it in LOXEN CUT (on the sign-in screen, or Settings, Plan) and it's activated. All sales are final: no refunds, so try the free videos first.</p></details>
     <details><summary>Can I use it on more than one computer?</summary><p>One account works on one computer at a time. Signing in on another computer signs the first one out, so you can move it to a new computer whenever you like.</p></details>
     <details><summary>Which AI does it use?</summary><p>Your own. Add a key for Gemini, OpenAI, Grok, Claude or OpenRouter, or point it at a model on your own computer with Ollama. With Gemini it watches each shortlisted moment with sound; other services see a few still frames.</p></details>
@@ -721,7 +1044,7 @@ footer.site .tag{font-family:var(--display);font-weight:600;letter-spacing:.3em;
   <div class="fgrid">
     <div class="fbrand"><a href="./" aria-label="LOXEN CUT home"><img src="brand/lx3-logo.svg" alt="LOXEN CUT" width="160" height="28"></a>
       <p>An AI clipping studio by LOXEN. It runs on your own computer and turns Twitch, Kick and YouTube streams into captioned vertical clips.</p></div>
-    <div><h4>Product</h4><ul><li><a href="#output">Clips</a></li><li><a href="#features">Features</a></li><li><a href="#live">Live clipping</a></li><li><a href="#for">Who it's for</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="#output">Clips</a></li><li><a href="#top5">Top 5</a></li><li><a href="#editor">Editor</a></li><li><a href="#all">All features</a></li><li><a href="#new">What's new</a></li><li><a href="#live">Live clipping</a></li><li><a href="#for">Who it's for</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><h4>Get it</h4><ul><li><a href="#buy">Pricing</a></li><li><a href="#install">Install</a></li><li><a href="https://discord.gg/zdYPRv99kn" rel="noopener">Discord</a></li><li><a href="#install">What you need</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="acceptable-use.html">Acceptable Use</a></li></ul></div>
   </div>
@@ -942,7 +1265,7 @@ $$("#steps .code").forEach(c => {
   <div class="help-card" id="helpcard" role="dialog" aria-label="Quick help" hidden>
     <p class="help-h">Hi! How can we help?</p>
     <a href="https://discord.gg/zdYPRv99kn" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48H40A16,16,0,0,0,24,64V224a15.85,15.85,0,0,0,9.24,14.5A16.13,16.13,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78l.09-.07L83,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48Zm0,144H80a8,8,0,0,0-5.23,1.95L40,224V64H216Z"/></svg><span><b>Ask on Discord</b>Questions, buying, help with setup</span></a>
-    <a href="#buy" data-help-close><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63ZM147.31,232,48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></svg><span><b>Prices</b>$24.99 a year or $59.99 for life</span></a>
+    <a href="#buy" data-help-close><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63ZM147.31,232,48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></svg><span><b>Prices</b>From $4.99 a month, or $149.99 for life</span></a>
     <a href="#install" data-help-close><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg><span><b>Download and install</b>Mac (Apple chips) or Windows 10 and 11</span></a>
     <a href="#faq" data-help-close><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span><b>Common questions</b>Cost, AI keys, privacy, computers</span></a>
   </div>
@@ -955,37 +1278,121 @@ $$("#steps .code").forEach(c => {
 /* three small interactions: the caption style playground, the "Try it free" bar, and the help bubble */
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* 1. caption styles: tap one and the phone plays a line in that style */
+  /* 1. caption styles: tap one and the phone plays a line in that style (the same rules as the app's live preview) */
   const cap = document.getElementById("tpcap"), note = document.getElementById("trynote");
-  const NOTES = {bounce: "Energetic, word by word: each word pops in as it's said.",
-    hype: "Big and loud for the big moments: two words at a time, the key word in colour.",
-    clean: "Quiet and readable: whole phrases, for talk shows and podcasts.",
-    box: "Every word on a white box: readable on any background.",
-    spotlight: "The whole line stays; a light moves to the word being said.",
-    karaoke: "The line fills with colour as it's spoken, like a sing-along.",
-    cinema: "Elegant film-style lines low on the screen.",
-    comic: "Tilted, punchy comic-book words for funny moments.",
-    neon: "Glowing words for night streams and gaming.",
-    subtitle: "Classic subtitles on a dark band, for long talk."};
-  const LINE = ["NO", "WAY", "HE", "ACTUALLY", "HIT", "THAT", "SHOT"];
-  let sty = "bounce", i = 0, timer = 0;
+  const ST = {
+    podcast: {per: 3, whole: 1, key: 1, up: 1, n: "New: the podcast Short look. One line at a time, one key word glowing in a new colour each phrase."},
+    punch: {per: 4, acc: 1, key: 1, up: 1, n: "New: condensed italic words that slam in as they're said, with a red key word."},
+    gold: {per: 7, acc: 1, first: 3, up: 1, n: "New: golden letters that glow, a big first line and the rest smaller, word by word."},
+    glow: {per: 7, whole: 1, key: 1, two: 1, up: 1, n: "Spotlight Cut's look: all caps, one word glowing in a colour that changes each line."},
+    bounce: {per: 3, up: 1, n: "Energetic, word by word: the word being said pops in yellow."},
+    hype: {per: 2, up: 1, n: "Two big words at a time, the one being said in red. For the loud moments."},
+    clean: {per: 4, n: "Calm and readable, a few words at a time. For talk and podcasts."},
+    boxed: {per: 3, up: 1, n: "The word being said sits on a yellow box: readable on anything."},
+    spotlight: {per: 1, up: 1, n: "One huge word at a time, right on the beat of the voice."},
+    karaoke: {per: 4, n: "The line fills with green as it's spoken, like a sing-along."},
+    cinema: {per: 4, up: 1, n: "Tall film-style letters; each word lights up as it's said."},
+    comic: {per: 3, up: 1, n: "Comic-book letters in yellow, for the funny moments."},
+    neon: {per: 3, up: 1, n: "Glowing outlines that switch from cyan to pink on the word being said."},
+    subtitle: {per: 7, whole: 1, band: 1, n: "Classic subtitles on a dark band, for long talk."},
+    heavy: {per: 2, up: 1, n: "Two massive words with a thick outline. Impossible to miss."},
+    marker: {per: 3, n: "A yellow highlighter swipes under each word as it's said."},
+    glass: {per: 3, band: 1, n: "Words on a frosted dark glass bar, the one being said in warm white."},
+    stack: {per: 3, up: 1, stack: 1, n: "Words stacked on lines of their own, the longest one big."},
+    typewriter: {per: 4, acc: 1, n: "Each word types itself out, letter by letter."}};
+  const LINE = ["No", "way", "he", "actually", "hit", "that", "shot"];
+  const KC = ["#FFE100", "#FF3C3C", "#3DFF4D", "#FF3CB4", "#FF9F1C", "#22E3FF"];
+  let sty = "podcast", i = 0, timer = 0;
   const draw = () => {
     if (!cap) return;
-    const group = sty === "hype" ? 2 : (["clean", "spotlight", "karaoke", "cinema", "subtitle"].includes(sty) ? LINE.length : 1);
-    let words;
-    if (group >= LINE.length) words = LINE.map((w, k) => `<i class="${k === i ? "on" : k < i ? "past" : ""}">${w}</i>`);
-    else { const s = Math.floor(i / group) * group; words = LINE.slice(s, s + group).map((w, k) => `<i class="${s + k === i ? "on" : ""}">${w}</i>`); }
-    cap.innerHTML = words.join(" ");
+    const s = ST[sty], per = s.per, g = Math.floor(i / per), a = g * per, grp = LINE.slice(a, a + per);
+    const key = grp.reduce((m, w, k) => w.length > grp[m].length ? k : m, 0);
+    const big = grp.reduce((m, w, k) => w.length > grp[m].length ? k : m, 0);
+    const half = Math.ceil(grp.length / 2);
+    let html = grp.map((w, k) => {
+      const at = a + k, c = [];
+      if (at === i) c.push("on"); else if (at < i) c.push("past"); else if (s.acc) c.push("fut");
+      if (s.key && k === key) c.push("key");
+      if (s.stack && k === big) c.push("big");
+      if (s.first && k < s.first) c.push("l1");
+      if (s.two && k >= half) c.push("l2");
+      const br = (s.first && k === s.first - 1 && grp.length > s.first) || (s.two && k === half - 1 && grp.length > 1) ? "<br>" : "";
+      return `<i class="${c.join(" ")}">${w}</i>${br}`;
+    }).join(" ");
+    if (s.band) html = `<span>${html}</span>`;
+    cap.style.setProperty("--kc", KC[g % KC.length]);
+    cap.innerHTML = html;
     i = (i + 1) % LINE.length;
   };
-  const play = () => { clearInterval(timer); i = 0; draw(); if (!still) timer = setInterval(draw, 420); };
+  const play = () => { clearInterval(timer); i = 0; draw(); if (!still) timer = setInterval(draw, 430); };
+  const pick = k => {
+    sty = k; cap.dataset.sty = k; cap.classList.toggle("up", !!ST[k].up); note.textContent = ST[k].n; play();
+  };
   document.querySelectorAll(".sty").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".sty").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    sty = b.dataset.sty; cap.dataset.sty = sty; note.textContent = NOTES[sty] || ""; play();
+    pick(b.dataset.sty);
   }));
   if (cap && "IntersectionObserver" in window) {
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) play(); else clearInterval(timer); })).observe(cap);
-  } else play();
+  } else if (cap) play();
+
+  /* Top 5: the pickers change the title the Short would get; the phone plays a real Top 5, sound on a tap */
+  const TITLES = {funny: ["FUNNIEST", "MOMENTS"], fails: ["WORST", "FAILS"], rage: ["BIGGEST", "RAGES"], clutch: ["BEST", "CLUTCHES"],
+    scary: ["SCARIEST", "MOMENTS"], wholesome: ["SWEETEST", "MOMENTS"]};
+  const t5a = document.getElementById("t5a"), t5b = document.getElementById("t5b");
+  document.querySelectorAll(".t5row").forEach(row => row.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    row.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    if (b.dataset.k && t5a) { const [k, end] = TITLES[b.dataset.k]; t5a.innerHTML = `RANKING THE <span class="k">${k}</span>`; t5b.textContent = end; }
+    if (b.dataset.n) document.querySelectorAll(".medal.m3 i").forEach(x => { x.textContent = b.dataset.n; });
+  }));
+  const v5 = document.getElementById("t5v"), s5 = document.getElementById("t5s");
+  if (v5 && s5) s5.addEventListener("click", () => {
+    const on = v5.muted;
+    v5.muted = !on;
+    if (on) { v5.currentTime = 0; v5.play().catch(() => {}); }
+    s5.setAttribute("aria-pressed", String(on));
+    s5.querySelector("span").textContent = on ? "Sound on" : "Tap for sound";
+  });
+
+  /* Spotlight Cut: phrases with one glowing word, a flash between them, then the end card */
+  const spc = document.getElementById("spcap"), spf = document.getElementById("spflash"), spe = document.getElementById("spend");
+  const SP = [["THAT IS NOT", "HOW <i class='k'>MONEY</i> WORKS"], ["YOU HAVE TO", "<i class='k'>OWN</i> THE RISK"], ["NOBODY TOLD", "ME THE <i class='k'>TRUTH</i>"], ["AND THAT'S", "WHY I <i class='k'>WON</i>"]];
+  const SPC = ["#FF3C3C", "#3DFF6E", "#FFD23F", "#22E3FF"];
+  let sp = 0, spt = 0;
+  const spStep = () => {
+    if (!spc) return;
+    if (sp === SP.length) { spe.classList.add("on"); spc.innerHTML = ""; sp = -1; return; }
+    if (sp === -1) { spe.classList.remove("on"); sp = 0; }
+    spc.style.setProperty("--kc", SPC[sp % SPC.length]);
+    spc.innerHTML = `${SP[sp][0]}<span class="l2">${SP[sp][1]}</span>`;
+    if (!still) { spf.classList.remove("go"); void spf.offsetWidth; spf.classList.add("go"); }
+    sp++;
+  };
+  if (spc) {
+    spStep();
+    if (!still && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => {
+      clearInterval(spt); if (e.isIntersecting) spt = setInterval(spStep, 1700);
+    })).observe(spc);
+  }
+
+  /* pricing: one card with a switch for 1, 3, 6 or 12 months */
+  const PL = {1: [4.99, "for 1 month", "1 month"], 3: [12.99, "for 3 months", "3 months"], 6: [23.99, "for 6 months", "6 months"], 12: [39.99, "for 1 year", "1 year"]};
+  const seg = document.querySelector("#tplan .seg");
+  if (seg) {
+    const knob = seg.querySelector(".knob"), btns = [...seg.querySelectorAll("button")];
+    const $id = id => document.getElementById(id);
+    const set = m => {
+      const [price, label, name] = PL[m], per = price / m, save = Math.round((1 - price / (4.99 * m)) * 100);
+      btns.forEach((b, k) => { const on = b.dataset.m === String(m); b.setAttribute("aria-pressed", String(on)); if (on) knob.style.transform = `translateX(${k * 100}%)`; });
+      $id("tprice").textContent = "$" + price.toFixed(2); $id("tfor").textContent = label;
+      $id("tper").textContent = m === 1 ? "Paid once, for one month" : `$${per.toFixed(2)} a month`;
+      $id("tsave").hidden = save < 1; $id("tsave").textContent = `Save ${save}%`;
+      $id("tbuy").textContent = `Buy ${name} on Discord`;
+    };
+    seg.addEventListener("click", e => { const b = e.target.closest("button"); if (b) set(Number(b.dataset.m)); });
+    set(12);
+  }
 
   /* 2. the "Try it free" bar: after the top of the page, not over the download or pricing sections */
   const bar = document.getElementById("trybar"), go = document.getElementById("trygo");
